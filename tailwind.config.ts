@@ -57,6 +57,13 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        chess: {
+          light: "hsl(var(--board-light))",
+          dark: "hsl(var(--board-dark))",
+          highlight: "hsl(var(--chess-highlight))",
+        },
+        tournament: "hsl(var(--tournament-green))",
+        wood: "hsl(var(--wood-accent))",
       },
       borderRadius: {
         lg: "var(--radius)",
