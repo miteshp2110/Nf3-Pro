@@ -38,40 +38,43 @@ const Home = () => {
   return (
     <div className="min-h-screen bg-background">
       {/* Hero Section */}
-      <section className="relative py-20 px-4 bg-gradient-to-b from-primary to-primary/90">
+      <section className="relative py-12 sm:py-20 px-4 bg-gradient-to-b from-primary to-primary/90">
         <div className="max-w-6xl mx-auto text-center">
-          <h1 className="text-5xl font-bold text-primary-foreground mb-6">
-            Global Chess Tournament Archive
-          </h1>
-          <p className="text-xl text-primary-foreground/90 mb-12 max-w-2xl mx-auto">
+          <div className="flex flex-col items-center justify-center gap-4 sm:gap-6 mb-4 sm:mb-6">
+            <img src="/nf3-pro.png" alt="NF3 Pro Logo" className="h-20 sm:h-32 w-20 sm:w-32 object-contain" />
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold text-primary-foreground leading-tight">
+              Global Chess Tournament Archive
+            </h1>
+          </div>
+          <p className="text-sm sm:text-lg lg:text-xl text-primary-foreground/90 mb-8 sm:mb-12 max-w-2xl mx-auto px-2">
             Digitize tournament scoresheets, explore games, and preserve chess history
           </p>
           
           {/* Search Bar */}
-          <div className="max-w-2xl mx-auto">
+          <div className="max-w-2xl mx-auto px-2">
             <div className="relative">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground h-4 w-4 sm:h-5 sm:w-5" />
               <Input
                 type="text"
-                placeholder="Search players, tournaments, or games..."
+                placeholder="Search players, tournaments..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-12 h-14 text-lg bg-background"
+                className="pl-10 sm:pl-12 h-12 sm:h-14 text-sm sm:text-base lg:text-lg bg-background"
               />
             </div>
           </div>
 
           {/* Quick Actions */}
-          <div className="flex flex-wrap gap-4 justify-center mt-8">
-            <Link to="/tournaments">
-              <Button size="lg" variant="secondary">
-                <Trophy className="mr-2 h-5 w-5" />
+          <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 justify-center mt-6 sm:mt-8 px-2">
+            <Link to="/tournaments" className="w-full sm:w-auto">
+              <Button size="sm" variant="secondary" className="w-full sm:w-auto text-sm sm:text-base">
+                <Trophy className="mr-2 h-4 w-4" />
                 Browse Tournaments
               </Button>
             </Link>
-            <Link to="/upload">
-              <Button size="lg" variant="secondary">
-                <Upload className="mr-2 h-5 w-5" />
+            <Link to="/upload" className="w-full sm:w-auto">
+              <Button size="sm" variant="secondary" className="w-full sm:w-auto text-sm sm:text-base">
+                <Upload className="mr-2 h-4 w-4" />
                 Upload Scoresheet
               </Button>
             </Link>
@@ -80,22 +83,22 @@ const Home = () => {
       </section>
 
       {/* Featured Tournaments */}
-      <section className="py-16 px-4">
+      <section className="py-12 sm:py-16 px-4">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-3xl font-bold mb-8">Featured Tournaments</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <h2 className="text-2xl sm:text-3xl font-bold mb-6 sm:mb-8">Featured Tournaments</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {featuredTournaments.map((tournament) => (
               <Link key={tournament.id} to={`/tournament/${tournament.id}`}>
-                <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer">
-                  <div className="flex items-start justify-between mb-4">
-                    <Trophy className="h-8 w-8 text-accent" />
-                    <span className="text-sm text-muted-foreground">{tournament.date}</span>
+                <Card className="p-4 sm:p-6 hover:shadow-lg transition-shadow cursor-pointer h-full">
+                  <div className="flex items-start justify-between mb-3 sm:mb-4">
+                    <Trophy className="h-6 sm:h-8 w-6 sm:w-8 text-accent flex-shrink-0" />
+                    <span className="text-xs sm:text-sm text-muted-foreground text-right ml-2">{tournament.date}</span>
                   </div>
-                  <h3 className="text-xl font-semibold mb-2">{tournament.name}</h3>
-                  <p className="text-muted-foreground mb-4">{tournament.location}</p>
-                  <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                  <h3 className="text-lg sm:text-xl font-semibold mb-2">{tournament.name}</h3>
+                  <p className="text-sm sm:text-base text-muted-foreground mb-3 sm:mb-4">{tournament.location}</p>
+                  <div className="flex items-center gap-2 sm:gap-4 text-xs sm:text-sm text-muted-foreground">
                     <div className="flex items-center gap-1">
-                      <Users className="h-4 w-4" />
+                      <Users className="h-3 sm:h-4 w-3 sm:w-4" />
                       <span>{tournament.players} players</span>
                     </div>
                     <span>•</span>
@@ -109,20 +112,20 @@ const Home = () => {
       </section>
 
       {/* Stats Section */}
-      <section className="py-16 px-4 bg-muted/30">
+      <section className="py-12 sm:py-16 px-4 bg-muted/30">
         <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-3 gap-8 text-center">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 text-center">
             <div>
-              <div className="text-4xl font-bold text-accent mb-2">15,234</div>
-              <div className="text-muted-foreground">Games Archived</div>
+              <div className="text-3xl sm:text-4xl font-bold text-accent mb-2">15,234</div>
+              <div className="text-sm sm:text-base text-muted-foreground">Games Archived</div>
             </div>
             <div>
-              <div className="text-4xl font-bold text-accent mb-2">487</div>
-              <div className="text-muted-foreground">Tournaments</div>
+              <div className="text-3xl sm:text-4xl font-bold text-accent mb-2">487</div>
+              <div className="text-sm sm:text-base text-muted-foreground">Tournaments</div>
             </div>
             <div>
-              <div className="text-4xl font-bold text-accent mb-2">8,921</div>
-              <div className="text-muted-foreground">Players</div>
+              <div className="text-3xl sm:text-4xl font-bold text-accent mb-2">8,921</div>
+              <div className="text-sm sm:text-base text-muted-foreground">Players</div>
             </div>
           </div>
         </div>
